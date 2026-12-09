@@ -1,110 +1,110 @@
 {
   "AO|PS5 Pro 2TB": {
-    "status": "UNCONFIRMED",
+    "status": "BLOCKED",
     "price": null,
     "url": "https://ao.com/",
-    "checked_at": "2026-12-09 05:57:14 UTC"
+    "checked_at": "2026-12-09 06:03:01 UTC"
   },
   "Amazon UK|PS5 Pro 2TB": {
     "status": "UNCONFIRMED",
     "price": null,
     "url": "https://www.amazon.co.uk/",
-    "checked_at": "2026-12-09 05:57:24 UTC"
+    "checked_at": "2026-12-09 06:03:04 UTC"
   },
   "Argos|PS5 Pro 2TB": {
     "status": "BLOCKED",
     "price": null,
     "url": "https://www.argos.co.uk/product/7797426",
-    "checked_at": "2026-12-09 05:57:13 UTC"
+    "checked_at": "2026-12-09 06:03:01 UTC"
   },
   "Asda|PS5 Pro 2TB": {
     "status": "BLOCKED",
     "price": null,
     "url": "https://groceries.asda.com/",
-    "checked_at": "2026-12-09 05:57:50 UTC"
+    "checked_at": "2026-12-09 06:03:30 UTC"
   },
   "Currys|PS5 Pro 2TB": {
     "status": "BLOCKED",
     "price": null,
     "url": "https://www.currys.co.uk/",
-    "checked_at": "2026-12-09 05:57:13 UTC"
+    "checked_at": "2026-12-09 06:03:00 UTC"
   },
   "EE|PS5 Pro 2TB": {
     "status": "OUT_OF_STOCK",
     "price": 789.99,
     "url": "https://ee.co.uk/products/ps5-pro-console-b-chassis?capacity=2TB&color=color-code-F4F4F2",
-    "checked_at": "2026-12-09 05:57:14 UTC"
+    "checked_at": "2026-12-09 06:03:01 UTC"
   },
   "GAME|PS5 Pro 2TB": {
     "status": "ERROR",
     "price": null,
     "url": "https://www.game.co.uk/",
-    "checked_at": "2026-12-09 05:56:47 UTC"
+    "checked_at": "2026-12-09 06:02:34 UTC"
   },
   "John Lewis|PS5 Pro 2TB": {
     "status": "ERROR",
     "price": null,
     "url": "https://www.johnlewis.com/",
-    "checked_at": "2026-12-09 05:57:24 UTC"
+    "checked_at": "2026-12-09 06:03:04 UTC"
   },
   "O2|PS5 Pro 2TB": {
     "status": "UNCONFIRMED",
-    "price": null,
+    "price": 540.0,
     "url": "https://www.o2.co.uk/",
-    "checked_at": "2026-12-09 05:57:20 UTC"
+    "checked_at": "2026-12-09 06:03:03 UTC"
   },
   "PlayStation Direct|PS5 Pro 2TB": {
-    "status": "IN_STOCK",
+    "status": "OUT_OF_STOCK",
     "price": 789.99,
     "url": "https://www.playstation.com/en-gb/ps5/ps5-pro/buy-now/",
-    "checked_at": "2026-12-09 05:56:46 UTC"
+    "checked_at": "2026-12-09 06:02:34 UTC"
   },
   "Sainsbury's|PS5 Pro 2TB": {
     "status": "BLOCKED",
     "price": null,
     "url": "https://www.sainsburys.co.uk/",
-    "checked_at": "2026-12-09 05:57:50 UTC"
+    "checked_at": "2026-12-09 06:03:30 UTC"
   },
   "ShopTo|PS5 Pro 2TB": {
     "status": "UNCONFIRMED",
     "price": null,
     "url": "https://www.shopto.net/",
-    "checked_at": "2026-12-09 05:57:12 UTC"
+    "checked_at": "2026-12-09 06:02:59 UTC"
   },
   "Sky Mobile|PS5 Pro 2TB": {
     "status": "UNCONFIRMED",
-    "price": null,
+    "price": 743.0,
     "url": "https://www.sky.com/shop/mobile",
-    "checked_at": "2026-12-09 05:57:21 UTC"
+    "checked_at": "2026-12-09 06:03:04 UTC"
   },
   "Smyths Toys|PS5 Pro 2TB": {
     "status": "BOT_CHALLENGE",
     "price": null,
     "url": "https://www.smythstoys.com/uk/en-gb/video-games-and-tablets/playstation-5/playstation-5-consoles/playstation-5-pro-console/p/242856",
-    "checked_at": "2026-12-09 05:56:47 UTC"
+    "checked_at": "2026-12-09 06:02:34 UTC"
   },
   "Tesco|PS5 Pro 2TB": {
     "status": "BLOCKED",
     "price": null,
     "url": "https://www.tesco.com/shop/en-GB/landing/groceries",
-    "checked_at": "2026-12-09 05:57:49 UTC"
+    "checked_at": "2026-12-09 06:03:29 UTC"
   },
   "Three UK|PS5 Pro 2TB": {
     "status": "UNCONFIRMED",
-    "price": null,
+    "price": 982.0,
     "url": "https://www.three.co.uk/",
-    "checked_at": "2026-12-09 05:57:21 UTC"
+    "checked_at": "2026-12-09 06:03:04 UTC"
   },
   "Very|PS5 Pro 2TB": {
     "status": "BLOCKED",
     "price": null,
     "url": "https://www.very.co.uk/",
-    "checked_at": "2026-12-09 05:57:14 UTC"
+    "checked_at": "2026-12-09 06:03:01 UTC"
   },
   "Vodafone UK|PS5 Pro 2TB": {
     "status": "UNCONFIRMED",
-    "price": null,
+    "price": 900.0,
     "url": "https://www.vodafone.co.uk/",
-    "checked_at": "2026-12-09 05:57:17 UTC"
+    "checked_at": "2026-12-09 06:03:01 UTC"
   }
 }
