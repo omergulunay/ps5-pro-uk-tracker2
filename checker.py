@@ -137,6 +137,7 @@ def check_store(store_cfg: dict) -> dict:
                 break
 
     oos_phrases = (
+        "not available for purchase",
         "currently out of stock",
         "out of stock",
         "temporarily out of stock",
@@ -146,7 +147,13 @@ def check_store(store_cfg: dict) -> dict:
         status = "OUT_OF_STOCK"
 
     if status is None:
-        buy_phrases = ("add to cart", "add to bag")
+        buy_phrases = (
+            "add to cart",
+            "add to bag",
+            "buy now",
+            "pre-order",
+            "in stock",
+        )
         if any(phrase in body_text for phrase in buy_phrases):
             status = "IN_STOCK"
         else:
