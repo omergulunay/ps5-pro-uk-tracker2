@@ -33,19 +33,39 @@ def _validate_price(raw_price) -> float | None:
 
 
 def _map_availability(avail_str: str) -> str | None:
-    s = (avail_str or "").lower()
-    if "instock" in s or "in_stock" in s or "in stock" in s:
-        return "IN_STOCK"
-    if "preorder" in s or "pre_order" in s or "pre-order" in s:
-        return "PREORDER"
-    if "outofstock" in s or "out_of_stock" in s or "out of stock" in s:
+    s = re.sub(r"\s+", " ", (avail_str or "").lower()).strip()
+    if not s:
+        return None
+
+    # Önce stokta yok / tükendi / ön sipariş ifadelerini kontrol et
+    if (
+        "outofstock" in s
+        or "out_of_stock" in s
+        or "out of stock" in s
+        or "sold out" in s
+        or "soldout" in s
+        or "currently unavailable" in s
+        or "unavailable" in s
+        or "discontinued" in s
+    ):
+        if "discontinued" in s:
+            return "DISCONTINUED"
         return "OUT_OF_STOCK"
-    if "discontinued" in s:
-        return "DISCONTINUED"
+
+    if "preorder" in s or "pre_order" in s or "pre-order" in s or "pre order" in s:
+        return "PREORDER"
+
+    # Yalnızca net "in stock" / "instock" ifadelerini kabul et
+    if re.search(r"\b(in[_\s-]?stock)\b", s):
+        return "IN_STOCK"
+
     return None
 
 
 def _extract_from_json_ld(soup: BeautifulSoup) -> tuple[str | None, float | None]:
+    found_status = None
+    found_price = None
+
     for tag in soup.find_all("script", attrs={"type": re.compile(r"ld\+json", re.I)}):
         raw = tag.string or tag.get_text() or ""
         if not raw.strip():
@@ -62,26 +82,36 @@ def _extract_from_json_ld(soup: BeautifulSoup) -> tuple[str | None, float | None
             if "product" not in str(node_type).lower():
                 continue
 
-            offers = node.get("offers", {})
-            if isinstance(offers, list):
-                offers = offers[0] if offers else {}
-            if isinstance(offers, dict) and isinstance(offers.get("offers"), (list, dict)):
-                nested = offers["offers"]
-                offers = nested[0] if isinstance(nested, list) and nested else (nested if isinstance(nested, dict) else {})
+            offers_list = node.get("offers", [])
+            if isinstance(offers_list, dict):
+                if isinstance(offers_list.get("offers"), list):
+                    offers_list = offers_list["offers"]
+                else:
+                    offers_list = [offers_list]
+            elif not isinstance(offers_list, list):
+                offers_list = []
 
-            if not isinstance(offers, dict):
-                continue
+            for offers in offers_list:
+                if not isinstance(offers, dict):
+                    continue
 
-            raw_price = offers.get("price")
-            if raw_price is None and isinstance(offers.get("priceSpecification"), dict):
-                raw_price = offers["priceSpecification"].get("price")
+                raw_price = offers.get("price")
+                if raw_price is None and isinstance(offers.get("priceSpecification"), dict):
+                    raw_price = offers["priceSpecification"].get("price")
 
-            price = _validate_price(raw_price)
-            status = _map_availability(str(offers.get("availability", "")))
-            if status or price is not None:
-                return status, price
+                price = _validate_price(raw_price)
+                status = _map_availability(str(offers.get("availability", "")))
 
-    return None, None
+                # Eğer herhangi bir offer net OUT_OF_STOCK diyorsa öncelik ver
+                if status == "OUT_OF_STOCK":
+                    return "OUT_OF_STOCK", price if price is not None else found_price
+
+                if status and found_status is None:
+                    found_status = status
+                if price is not None and found_price is None:
+                    found_price = price
+
+    return found_status, found_price
 
 
 def _extract_from_meta(soup: BeautifulSoup) -> tuple[str | None, float | None]:
@@ -97,6 +127,16 @@ def _extract_from_meta(soup: BeautifulSoup) -> tuple[str | None, float | None]:
         if key in {"product:price:amount", "og:price:amount", "price"} and price is None:
             price = _validate_price(content)
     return avail, price
+
+
+def _extract_valid_prices_from_text(body_text: str) -> list[float]:
+    matches = re.findall(r"£\s*([\d,]+(?:\.\d{2})?)", body_text)
+    prices: list[float] = []
+    for m in matches:
+        p = _validate_price(m)
+        if p is not None:
+            prices.append(p)
+    return prices
 
 
 def check_store(store_cfg: dict) -> dict:
@@ -158,16 +198,36 @@ def check_store(store_cfg: dict) -> dict:
         status = status or meta_status
         price = price if price is not None else meta_price
 
+    if price is None:
+        text_prices = _extract_valid_prices_from_text(body_text)
+        if text_prices:
+            price = text_prices[0]
+
+    # Metinde açık "stokta yok" ifadesi varsa IN_STOCK sayma
+    has_oos_text = (
+        "out of stock" in body_text
+        or "currently unavailable" in body_text
+        or "sold out" in body_text
+        or "temporarily out of stock" in body_text
+    )
+
+    if has_oos_text and status == "IN_STOCK":
+        status = "OUT_OF_STOCK"
+
     if status is None:
-        if "out of stock" in body_text or "currently unavailable" in body_text or "sold out" in body_text:
+        if has_oos_text:
             status = "OUT_OF_STOCK"
         else:
             status = "UNCONFIRMED"
+
+    detail = f"HTTP {resp.status_code}"
+    if status == "UNCONFIRMED" and "ps5 pro" not in body_text:
+        detail += " (sayfada PS5 Pro geçmiyor / ana veya kategori URL)"
 
     return {
         "status": status,
         "price": price,
         "url": final_url,
         "checked_at": checked_at,
-        "detail": f"HTTP {resp.status_code}",
+        "detail": detail,
     }
