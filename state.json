@@ -1,8 +1,8 @@
 {
   "PlayStation Direct|PS5 Pro 2TB": {
-    "status": "OUT_OF_STOCK",
+    "status": "BLOCKED",
     "price": null,
     "url": "https://www.playstation.com/en-gb/ps5/ps5-pro/buy-now/",
-    "checked_at": "2026-12-24 00:48:06 UTC"
+    "checked_at": "2026-12-24 06:48:17 UTC"
   }
 }
